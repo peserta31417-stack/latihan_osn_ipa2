@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drilling Soal OSN IPA SD 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f4ff; min-height: 100vh; color: #1a1a2e; }
+
+  .header { background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #3949ab 100%); color: white; padding: 20px 24px; box-shadow: 0 4px 16px rgba(26,35,126,0.3); }
+  .header h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+  .header p { font-size: 13px; opacity: 0.8; margin-top: 4px; }
+  .header-badges { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); border-radius: 20px; padding: 3px 10px; font-size: 11px; font-weight: 600; }
+
+  .container { max-width: 820px; margin: 0 auto; padding: 20px 16px; }
+
+  /* Topic selector */
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .topic-card { background: white; border: 2px solid #e8ecf8; border-radius: 12px; padding: 14px; cursor: pointer; transition: all 0.2s; text-align: left; }
+  .topic-card:hover { border-color: #3949ab; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(57,73,171,0.15); }
+  .topic-card.active { border-color: #3949ab; background: #e8ecff; }
+  .topic-card .topic-icon { font-size: 24px; margin-bottom: 6px; }
+  .topic-card .topic-name { font-size: 13px; font-weight: 600; color: #1a237e; }
+  .topic-card .topic-count { font-size: 11px; color: #666; margin-top: 2px; }
+
+  /* Mode selector */
+  .mode-row { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .mode-btn { flex: 1; min-width: 120px; background: white; border: 2px solid #e8ecf8; border-radius: 10px; padding: 10px 14px; cursor: pointer; font-size: 13px; font-weight: 600; color: #444; transition: all 0.2s; text-align: center; }
+  .mode-btn:hover { border-color: #3949ab; color: #1a237e; }
+  .mode-btn.active { background: #1a237e; border-color: #1a237e; color: white; }
+
+  /* Stats bar */
+  .stats-bar { background: white; border-radius: 12px; padding: 14px 18px; display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .stat { text-align: center; flex: 1; min-width: 60px; }
+  .stat-val { font-size: 22px; font-weight: 700; color: #1a237e; }
+  .stat-label { font-size: 11px; color: #888; margin-top: 2px; }
+
+  /* Progress */
+  .progress-wrap { background: #e8ecf8; border-radius: 8px; height: 6px; margin-bottom: 20px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #1a237e, #3949ab); border-radius: 8px; transition: width 0.4s ease; }
+
+  /* Question card */
+  .q-card { background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 16px; }
+  .q-meta { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+  .q-topic-tag { background: #e8ecff; color: #1a237e; border-radius: 20px; padding: 3px 10px; font-size: 11px; font-weight: 600; }
+  .q-diff-tag { border-radius: 20px; padding: 3px 10px; font-size: 11px; font-weight: 600; }
+  .diff-mudah { background: #e6f4ea; color: #1b5e20; }
+  .diff-sedang { background: #fff3e0; color: #e65100; }
+  .diff-sulit { background: #fce4ec; color: #880e4f; }
+  .q-num { font-size: 12px; color: #999; margin-left: auto; }
+
+  .q-text { font-size: 15px; line-height: 1.7; color: #1a1a2e; margin-bottom: 18px; font-weight: 500; }
+  .q-context { background: #f8f9ff; border-left: 3px solid #3949ab; border-radius: 0 8px 8px 0; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; color: #444; line-height: 1.6; }
+
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option-btn { background: #f8f9ff; border: 2px solid #e8ecf8; border-radius: 10px; padding: 12px 16px; cursor: pointer; text-align: left; font-size: 14px; color: #333; transition: all 0.2s; display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+  .option-btn:hover:not(:disabled) { border-color: #3949ab; background: #eef0ff; }
+  .option-btn:disabled { cursor: default; }
+  .option-btn.correct { border-color: #2e7d32; background: #e8f5e9; color: #1b5e20; }
+  .option-btn.wrong { border-color: #c62828; background: #ffebee; color: #b71c1c; }
+  .option-letter { font-weight: 700; min-width: 20px; }
+
+  /* Explanation */
+  .explanation { background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 12px; padding: 14px 16px; margin-top: 12px; font-size: 13px; line-height: 1.6; color: #1b5e20; display: none; }
+  .explanation.show { display: block; }
+  .explanation strong { color: #1b5e20; }
+
+  /* Action buttons */
+  .action-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .btn { padding: 10px 20px; border-radius: 10px; border: none; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.2s; }
+  .btn-primary { background: #1a237e; color: white; flex: 1; }
+  .btn-primary:hover { background: #283593; transform: translateY(-1px); }
+  .btn-secondary { background: white; border: 2px solid #e8ecf8; color: #555; }
+  .btn-secondary:hover { border-color: #3949ab; color: #1a237e; }
+  .btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+  /* Timer */
+  .timer { font-size: 16px; font-weight: 700; color: #e65100; background: #fff3e0; border-radius: 8px; padding: 4px 12px; }
+  .timer.danger { color: #b71c1c; background: #ffebee; animation: pulse 0.5s ease infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+  /* Result screen */
+  .result-screen { background: white; border-radius: 16px; padding: 32px 24px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.08); display: none; }
+  .result-screen.show { display: block; }
+  .result-score { font-size: 56px; font-weight: 800; color: #1a237e; line-height: 1; }
+  .result-label { font-size: 16px; color: #666; margin-top: 8px; }
+  .result-msg { font-size: 18px; font-weight: 600; margin-top: 16px; padding: 12px; border-radius: 10px; }
+  .grade-A { background: #e8f5e9; color: #1b5e20; }
+  .grade-B { background: #e3f2fd; color: #0d47a1; }
+  .grade-C { background: #fff3e0; color: #e65100; }
+  .grade-D { background: #ffebee; color: #b71c1c; }
+  .result-breakdown { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 20px 0; }
+  .rb-item { background: #f8f9ff; border-radius: 10px; padding: 14px; }
+  .rb-val { font-size: 24px; font-weight: 700; }
+  .rb-lab { font-size: 11px; color: #888; margin-top: 2px; }
+
+  .start-screen { text-align: center; padding: 32px 0; }
+  .start-screen h2 { font-size: 22px; font-weight: 700; color: #1a237e; margin-bottom: 8px; }
+  .start-screen p { color: #666; font-size: 14px; margin-bottom: 24px; }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 520px) {
+    .topic-grid { grid-template-columns: repeat(2, 1fr); }
+    .result-breakdown { grid-template-columns: repeat(3, 1fr); }
+    .stats-bar { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🔬 Drilling Soal OSN IPA SD</h1>
+  <p>Olimpiade Sains Nasional — Persiapan Tingkat Kabupaten & Provinsi</p>
+  <div class="header-badges">
+    <span class="badge">Silabus 2026</span>
+    <span class="badge">60 Soal</span>
+    <span class="badge">13 Topik</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Start screen -->
+  <div id="startScreen">
+    <div class="start-screen">
+      <h2>Pilih Topik & Mode Latihan</h2>
+      <p>Pilih satu atau lebih topik, lalu mulai latihan soal OSN</p>
+    </div>
+
+    <div style="font-size:13px;font-weight:600;color:#555;margin-bottom:8px;">📚 Pilih Topik (boleh lebih dari satu)</div>
+    <div class="topic-grid" id="topicGrid"></div>
+
+    <div style="font-size:13px;font-weight:600;color:#555;margin:16px 0 8px;">⚙️ Mode Latihan</div>
+    <div class="mode-row">
+      <button class="mode-btn active" data-mode="practice" onclick="setMode(this,'practice')">📝 Latihan Bebas</button>
+      <button class="mode-btn" data-mode="timed" onclick="setMode(this,'timed')">⏱️ Timed (60 detik/soal)</button>
+      <button class="mode-btn" data-mode="exam" onclick="setMode(this,'exam')">🏆 Simulasi Ujian</button>
+    </div>
+
+    <div style="font-size:13px;font-weight:600;color:#555;margin:16px 0 8px;">📊 Jumlah Soal</div>
+    <div class="mode-row">
+      <button class="mode-btn active" data-count="10" onclick="setCount(this,10)">10 Soal</button>
+      <button class="mode-btn" data-count="20" onclick="setCount(this,20)">20 Soal</button>
+      <button class="mode-btn" data-count="all" onclick="setCount(this,'all')">Semua Soal</button>
+    </div>
+
+    <button class="btn btn-primary" style="width:100%;margin-top:16px;padding:14px;" onclick="startQuiz()">Mulai Latihan →</button>
+  </div>
+
+  <!-- Quiz screen -->
+  <div id="quizScreen" class="hidden">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+      <span id="qCounter" style="font-size:13px;color:#666;"></span>
+      <div style="flex:1"></div>
+      <span id="timerEl" class="timer hidden">⏱️ 60</span>
+      <button class="btn btn-secondary" style="padding:6px 14px;font-size:12px;" onclick="skipQuestion()">Lewati →</button>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat"><div class="stat-val" id="statBenar">0</div><div class="stat-label">Benar</div></div>
+      <div class="stat"><div class="stat-val" id="statSalah">0</div><div class="stat-label">Salah</div></div>
+      <div class="stat"><div class="stat-val" id="statSisa">0</div><div class="stat-label">Sisa</div></div>
+      <div class="stat"><div class="stat-val" id="statScore">0</div><div class="stat-label">Skor</div></div>
+    </div>
+
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+    <div class="q-card" id="qCard"></div>
+
+    <div class="action-row">
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Soal Berikutnya →</button>
+      <button class="btn btn-secondary" onclick="endQuiz()">Selesai</button>
+    </div>
+  </div>
+
+  <!-- Result screen -->
+  <div class="result-screen" id="resultScreen">
+    <div style="font-size:40px;margin-bottom:8px;">🏆</div>
+    <div class="result-score" id="finalScore">0</div>
+    <div class="result-label">dari 100 poin</div>
+    <div class="result-msg" id="resultMsg"></div>
+    <div class="result-breakdown">
+      <div class="rb-item"><div class="rb-val" id="rBenar" style="color:#2e7d32">0</div><div class="rb-lab">✅ Benar</div></div>
+      <div class="rb-item"><div class="rb-val" id="rSalah" style="color:#c62828">0</div><div class="rb-lab">❌ Salah</div></div>
+      <div class="rb-item"><div class="rb-val" id="rAccuracy" style="color:#1a237e">0%</div><div class="rb-lab">Akurasi</div></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="restartSame()" style="min-width:160px;">🔄 Ulangi Topik Sama</button>
+      <button class="btn btn-secondary" onclick="backToStart()" style="min-width:160px;">🏠 Pilih Topik Baru</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const TOPICS = [
+  { id: 'metode', name: 'Metode Ilmiah', icon: '🔬', color: '#3949ab' },
+  { id: 'klasifikasi', name: 'Klasifikasi Makhluk Hidup', icon: '🌿', color: '#2e7d32' },
+  { id: 'biologi_sel', name: 'Sel & Jaringan', icon: '🧫', color: '#7b1fa2' },
+  { id: 'anatomi', name: 'Anatomi & Fisiologi', icon: '❤️', color: '#c62828' },
+  { id: 'ekologi', name: 'Ekologi & Lingkungan', icon: '🌍', color: '#388e3c' },
+  { id: 'kesehatan', name: 'Kesehatan & Penyakit', icon: '💊', color: '#f57c00' },
+  { id: 'mekanika', name: 'Mekanika & Gaya', icon: '⚙️', color: '#1565c0' },
+  { id: 'listrik', name: 'Listrik & Magnet', icon: '⚡', color: '#f9a825' },
+  { id: 'gelombang', name: 'Gelombang & Optik', icon: '🌊', color: '#0097a7' },
+  { id: 'suhu', name: 'Suhu & Kalor', icon: '🌡️', color: '#d84315' },
+  { id: 'energi', name: 'Bentuk Energi', icon: '💡', color: '#5c6bc0' },
+  { id: 'bumi', name: 'Bumi & Tata Surya', icon: '🌙', color: '#37474f' },
+  { id: 'atom', name: 'Atom & Partikel', icon: '⚛️', color: '#6a1b9a' },
+];
+
+const BANK = [
+  // METODE ILMIAH
+  { id:1, topic:'metode', diff:'mudah', q:'Seorang siswa mengamati bahwa daun tanaman di tempat gelap berwarna lebih pucat dibanding daun yang terkena cahaya. Langkah metode ilmiah yang sedang dilakukan siswa tersebut adalah ....', opts:['Merumuskan hipotesis','Melakukan eksperimen','Melakukan observasi','Menarik kesimpulan'], ans:2, exp:'Observasi adalah kegiatan pengamatan langsung terhadap fenomena alam. Siswa sedang mengamati perbedaan warna daun, bukan membuat hipotesis atau eksperimen.' },
+  { id:2, topic:'metode', diff:'sedang', q:'Dalam suatu eksperimen menguji pengaruh cahaya terhadap pertumbuhan tanaman, variabel yang harus dibuat sama untuk semua kelompok tanaman adalah ....', opts:['Intensitas cahaya','Jenis tanah dan jumlah air','Tinggi tanaman awal','Lama penyinaran'], ans:1, exp:'Variabel kontrol adalah faktor yang disamakan pada semua kelompok agar tidak mempengaruhi hasil eksperimen. Jenis tanah dan jumlah air harus sama di semua kelompok, sedangkan intensitas cahaya adalah variabel bebas yang divariasikan.' },
+  { id:3, topic:'metode', diff:'sulit', q:'Peneliti ingin menguji apakah pupuk organik meningkatkan hasil panen lebih baik dari pupuk kimia. Kelompok kontrol yang paling tepat dalam eksperimen ini adalah ....', opts:['Tanaman dengan pupuk organik saja','Tanaman dengan pupuk kimia saja','Tanaman tanpa pupuk sama sekali','Tanaman dengan campuran kedua pupuk'], ans:2, exp:'Kelompok kontrol adalah kelompok yang tidak diberikan perlakuan (tanpa pupuk). Kelompok ini menjadi pembanding untuk melihat efek dari masing-masing pupuk.' },
+  { id:4, topic:'metode', diff:'sedang', q:'Setelah melakukan percobaan, Rudi mendapati hasilnya berbeda dari hipotesisnya. Tindakan yang paling tepat dilakukan Rudi adalah ....', opts:['Mengubah data agar sesuai hipotesis','Menghentikan penelitian karena gagal','Menganalisis kemungkinan kesalahan dan mengulang percobaan','Langsung membuat hipotesis baru tanpa analisis'], ans:2, exp:'Dalam metode ilmiah, apabila hasil tidak sesuai hipotesis, ilmuwan harus menganalisis kemungkinan kesalahan metodologi dan mengulang percobaan, bukan mengubah data.' },
+  { id:5, topic:'metode', diff:'mudah', q:'Pernyataan "Jika suhu udara meningkat, maka laju transpirasi tumbuhan akan bertambah" merupakan contoh dari ....', opts:['Observasi','Hipotesis','Kesimpulan','Data'], ans:1, exp:'Hipotesis adalah dugaan sementara yang dapat diuji kebenarannya. Pernyataan tersebut adalah dugaan tentang hubungan antara suhu dan transpirasi yang belum dibuktikan.' },
+
+  // KLASIFIKASI
+  { id:6, topic:'klasifikasi', diff:'mudah', q:'Makhluk hidup berikut yang termasuk dalam kelompok Invertebrata (tidak bertulang belakang) adalah ....', opts:['Ikan lele','Katak pohon','Cumi-cumi','Kadal'], ans:2, exp:'Cumi-cumi termasuk filum Mollusca yang tidak memiliki tulang belakang (invertebrata). Ikan, katak, dan kadal adalah vertebrata.' },
+  { id:7, topic:'klasifikasi', diff:'sedang', q:'Lumut kerak (lichen) adalah organisme yang merupakan simbiosis antara jamur dan ....', opts:['Bakteri','Ganggang (alga)','Protozoa','Tumbuhan paku'], ans:1, exp:'Lumut kerak adalah hasil simbiosis mutualisme antara jamur (fungi) dan ganggang (alga) atau sianobakteri. Jamur menyediakan tempat hidup dan air, sedangkan alga menyediakan makanan melalui fotosintesis.' },
+  { id:8, topic:'klasifikasi', diff:'mudah', q:'Tumbuhan berikut yang berkembang biak dengan spora adalah ....', opts:['Mangga','Pakis (paku-pakuan)','Jagung','Jambu air'], ans:1, exp:'Tumbuhan paku (Pteridophyta) seperti pakis berkembang biak dengan spora. Mangga, jagung, dan jambu termasuk Angiospermae yang berkembang biak dengan biji berbunga.' },
+  { id:9, topic:'klasifikasi', diff:'sedang', q:'Virus tidak dikelompokkan sebagai makhluk hidup sejati karena ....', opts:['Virus tidak bergerak','Virus tidak mampu bereproduksi','Virus tidak memiliki sel dan hanya dapat berkembang biak di dalam sel inang','Virus tidak membutuhkan energi'], ans:2, exp:'Virus tidak memiliki sel (bukan organisme seluler) dan tidak dapat bereproduksi secara mandiri — ia hanya dapat memperbanyak diri di dalam sel inang. Ini membuat virus berada di batas antara benda mati dan makhluk hidup.' },
+  { id:10, topic:'klasifikasi', diff:'sulit', q:'Seorang ilmuwan menemukan organisme bersel satu, memiliki dinding sel dari zat kitin, tidak berklorofil, dan menyerap nutrisi dari lingkungannya. Organisme ini paling tepat diklasifikasikan ke dalam kingdom ....', opts:['Plantae','Animalia','Fungi','Protista'], ans:2, exp:'Dinding sel dari kitin dan nutrisi dengan cara absorpsi (menyerap) merupakan ciri khas Kingdom Fungi (jamur). Plantae memiliki klorofil, Animalia tidak berdinding sel, Protista umumnya bersel satu tetapi berbeda karakteristiknya.' },
+
+  // SEL & JARINGAN
+  { id:11, topic:'biologi_sel', diff:'mudah', q:'Organel sel yang berfungsi sebagai "dapur" sel karena menghasilkan energi melalui respirasi seluler adalah ....', opts:['Nukleus','Mitokondria','Ribosom','Vakuola'], ans:1, exp:'Mitokondria adalah organel yang menghasilkan energi (ATP) melalui proses respirasi seluler. Itulah mengapa mitokondria disebut "pembangkit tenaga" sel.' },
+  { id:12, topic:'biologi_sel', diff:'sedang', q:'Perbedaan utama antara sel tumbuhan dan sel hewan adalah sel tumbuhan memiliki ....', opts:['Mitokondria dan ribosom','Dinding sel, kloroplas, dan vakuola besar','Membran sel dan nukleus','Sitoplasma dan lisosom'], ans:1, exp:'Sel tumbuhan memiliki tiga struktur yang tidak dimiliki sel hewan: (1) dinding sel dari selulosa, (2) kloroplas untuk fotosintesis, dan (3) vakuola besar untuk menyimpan air dan zat lain.' },
+  { id:13, topic:'biologi_sel', diff:'sedang', q:'Jaringan epitel yang melapisi rongga mulut dan kulit luar tubuh manusia berfungsi untuk ....', opts:['Mengangkut oksigen ke seluruh tubuh','Melindungi jaringan di bawahnya dari kerusakan','Memproduksi hormon pertumbuhan','Menyimpan cadangan energi'], ans:1, exp:'Jaringan epitel berfungsi sebagai pelindung (proteksi) organ dan jaringan di bawahnya dari gangguan fisik, kimia, dan biologis.' },
+  { id:14, topic:'biologi_sel', diff:'sulit', q:'Pada tumbuhan, jaringan yang bertanggung jawab atas pertumbuhan primer (memanjang) adalah ....', opts:['Jaringan epidermis','Jaringan meristem apikal','Jaringan pembuluh (xilem/floem)','Jaringan kolenkim'], ans:1, exp:'Meristem apikal terletak di ujung akar dan ujung batang. Sel-selnya terus membelah dan menyebabkan pertumbuhan primer (pemanjangan) pada tumbuhan.' },
+  { id:15, topic:'biologi_sel', diff:'mudah', q:'Difusi adalah perpindahan zat dari daerah berkonsentrasi ... ke daerah berkonsentrasi ....', opts:['Rendah ke tinggi','Tinggi ke rendah','Sama ke berbeda','Netral ke aktif'], ans:1, exp:'Difusi adalah perpindahan pasif zat dari konsentrasi tinggi ke konsentrasi rendah (mengikuti gradien konsentrasi), tanpa memerlukan energi.' },
+
+  // ANATOMI & FISIOLOGI
+  { id:16, topic:'anatomi', diff:'mudah', q:'Organ yang berfungsi menyaring darah dan menghasilkan urine adalah ....', opts:['Hati','Paru-paru','Ginjal','Jantung'], ans:2, exp:'Ginjal adalah organ ekskresi yang menyaring darah, mengambil limbah metabolisme, dan menghasilkan urine. Ginjal juga mengatur keseimbangan air dan elektrolit dalam tubuh.' },
+  { id:17, topic:'anatomi', diff:'sedang', q:'Pada proses pernapasan, pertukaran gas oksigen (O₂) dan karbon dioksida (CO₂) antara darah dan udara terjadi di ....', opts:['Trakea','Bronkus','Alveolus','Bronkiolus'], ans:2, exp:'Alveolus adalah kantung-kantung udara kecil di paru-paru dengan dinding sangat tipis dan banyak kapiler darah. Di sinilah terjadi difusi O₂ dari udara ke darah dan CO₂ dari darah ke udara.' },
+  { id:18, topic:'anatomi', diff:'sedang', q:'Hormon insulin yang diproduksi pankreas berfungsi untuk ....', opts:['Meningkatkan kadar gula darah','Menurunkan kadar gula darah dengan membantu sel menyerap glukosa','Mempercepat metabolisme lemak','Mengatur tekanan darah'], ans:1, exp:'Insulin diproduksi sel beta pankreas dan berfungsi menurunkan kadar gula darah dengan cara memfasilitasi masuknya glukosa ke dalam sel tubuh untuk digunakan sebagai energi.' },
+  { id:19, topic:'anatomi', diff:'mudah', q:'Bagian otak yang mengatur keseimbangan dan koordinasi gerakan tubuh adalah ....', opts:['Otak besar (serebrum)','Otak kecil (serebelum)','Batang otak','Hipotalamus'], ans:1, exp:'Serebelum (otak kecil) bertanggung jawab atas koordinasi gerakan, keseimbangan, dan postur tubuh. Kerusakan serebelum dapat menyebabkan gangguan koordinasi.' },
+  { id:20, topic:'anatomi', diff:'sulit', q:'Pada sistem pencernaan manusia, protein dicerna secara kimiawi pertama kali oleh enzim yang terdapat di ....', opts:['Mulut','Lambung','Usus halus','Usus besar'], ans:1, exp:'Lambung menghasilkan enzim pepsin (dalam bentuk pepsinogen yang diaktifkan HCl) yang memulai pencernaan protein menjadi polipeptida. Pencernaan protein berlanjut di usus halus dengan enzim tripsin dan kimotripsin.' },
+
+  // FOTOSINTESIS & EKOLOGI
+  { id:21, topic:'ekologi', diff:'mudah', q:'Organisme yang berperan sebagai produsen dalam rantai makanan adalah ....', opts:['Elang','Harimau','Tumbuhan hijau','Jamur'], ans:2, exp:'Produsen adalah organisme yang dapat membuat makanannya sendiri melalui fotosintesis, yaitu tumbuhan hijau dan alga. Mereka menjadi sumber energi utama dalam ekosistem.' },
+  { id:22, topic:'ekologi', diff:'sedang', q:'Simbiosis komensalisme terjadi ketika ....', opts:['Kedua organisme saling menguntungkan','Satu organisme diuntungkan, yang lain dirugikan','Satu organisme diuntungkan, yang lain tidak terpengaruh','Kedua organisme dirugikan'], ans:2, exp:'Komensalisme: satu pihak diuntungkan (+), pihak lain tidak diuntungkan dan tidak dirugikan (0). Contoh: ikan remora yang menempel pada ikan hiu.' },
+  { id:23, topic:'ekologi', diff:'sedang', q:'Penggunaan pestisida secara berlebihan di lahan pertanian berdampak pada ekosistem karena ....', opts:['Meningkatkan keanekaragaman serangga','Mencemari tanah dan air serta membunuh organisme non-target','Mempercepat siklus nitrogen','Meningkatkan hasil fotosintesis tanaman'], ans:1, exp:'Pestisida berlebihan dapat mencemari tanah dan perairan, membunuh organisme yang bukan hama (non-target) seperti lebah, cacing, dan predator alami, sehingga merusak keseimbangan ekosistem.' },
+  { id:24, topic:'ekologi', diff:'mudah', q:'Gas rumah kaca yang paling banyak dihasilkan dari pembakaran bahan bakar fosil adalah ....', opts:['Oksigen (O₂)','Nitrogen (N₂)','Karbon dioksida (CO₂)','Hidrogen (H₂)'], ans:2, exp:'Pembakaran bahan bakar fosil (minyak, gas alam, batubara) menghasilkan CO₂ dalam jumlah besar. Gas ini menyerap panas dari bumi dan menyebabkan efek rumah kaca.' },
+  { id:25, topic:'ekologi', diff:'sulit', q:'Dalam sebuah ekosistem danau, fitoplankton (produsen) mendadak berkurang drastis akibat polusi. Dampak jangka panjang yang paling mungkin adalah ....', opts:['Zooplankton meningkat pesat karena kompetisi berkurang','Zooplankton menurun, diikuti ikan kecil, lalu ikan besar','Predator puncak bertambah karena lebih banyak makanan','Semua organisme beradaptasi dengan cepat'], ans:1, exp:'Berkurangnya produsen (fitoplankton) menyebabkan zooplankton kekurangan makanan → zooplankton menurun → ikan kecil yang makan zooplankton kekurangan makanan → ikan besar menurun. Ini disebut efek kaskade trofik.' },
+
+  // KESEHATAN
+  { id:26, topic:'kesehatan', diff:'mudah', q:'Penyakit yang disebabkan oleh virus dan dapat dicegah dengan vaksin MMR adalah ....', opts:['Tuberkulosis (TBC)','Campak (Measles)','Disentri','Kolera'], ans:1, exp:'Vaksin MMR (Measles, Mumps, Rubella) melindungi dari campak, gondongan, dan rubella — ketiganya disebabkan oleh virus. TBC disebabkan bakteri, disentri dan kolera bisa bakteri atau protozoa.' },
+  { id:27, topic:'kesehatan', diff:'sedang', q:'Mengapa penggunaan antibiotik harus diselesaikan sesuai resep dokter meskipun sudah merasa sembuh?', opts:['Agar obat tidak terbuang sia-sia','Untuk mencegah bakteri yang belum mati menjadi resisten','Karena antibiotik hanya bekerja jika diminum penuh','Agar dokter mendapat lebih banyak bayaran'], ans:1, exp:'Jika antibiotik dihentikan sebelum selesai, bakteri yang masih tersisa (yang lebih kuat) dapat bertahan hidup dan berkembang biak. Ini menciptakan galur bakteri yang resisten terhadap antibiotik (resistensi antimikroba).' },
+  { id:28, topic:'kesehatan', diff:'sedang', q:'Sistem limfatik berperan penting dalam kekebalan tubuh karena ....', opts:['Mengangkut oksigen ke seluruh tubuh','Menghasilkan sel darah merah','Menghasilkan limfosit dan menyaring patogen','Mengatur tekanan darah'], ans:2, exp:'Sistem limfatik menghasilkan limfosit (sel B dan sel T) yang merupakan komponen kunci imunitas adaptif. Kelenjar getah bening juga menyaring patogen dan sel abnormal dari cairan limfe.' },
+  { id:29, topic:'kesehatan', diff:'mudah', q:'Kekurangan vitamin C dalam jangka panjang menyebabkan penyakit ....', opts:['Rakhitis','Skorbut (sariawan berat)','Beri-beri','Anemia'], ans:1, exp:'Skorbut disebabkan kekurangan vitamin C yang berperan penting dalam sintesis kolagen. Gejalanya: gusi berdarah, kulit mudah memar, dan penyembuhan luka lambat.' },
+  { id:30, topic:'kesehatan', diff:'sulit', q:'Mekanisme pertahanan tubuh lini pertama (non-spesifik) terhadap patogen meliputi ....', opts:['Produksi antibodi oleh sel B','Kulit, mukus, dan rambut silia yang menghalangi masuknya patogen','Aktivasi sel T sitotoksik','Produksi memori imunologi'], ans:1, exp:'Pertahanan lini pertama bersifat non-spesifik: kulit sebagai penghalang fisik, mukus menjebak patogen, silia mendorong patogen keluar, dan asam lambung membunuh patogen yang masuk melalui mulut.' },
+
+  // MEKANIKA
+  { id:31, topic:'mekanika', diff:'mudah', q:'Seorang anak mendorong meja dengan gaya 50 N ke kanan dan temannya mendorong meja yang sama dengan gaya 30 N ke kiri. Resultan gaya yang bekerja pada meja adalah ....', opts:['80 N ke kanan','20 N ke kanan','80 N ke kiri','20 N ke kiri'], ans:1, exp:'Resultan = 50 N (kanan) - 30 N (kiri) = 20 N ke kanan. Gaya ke kanan lebih besar, sehingga meja bergerak ke kanan dengan gaya neto 20 N.' },
+  { id:32, topic:'mekanika', diff:'sedang', q:'Sebuah bola dengan massa 2 kg jatuh bebas dari ketinggian 20 m. Kecepatan bola saat mencapai tanah adalah ... (g = 10 m/s²)', opts:['10 m/s','15 m/s','20 m/s','25 m/s'], ans:2, exp:'v² = 2gh = 2 × 10 × 20 = 400, maka v = √400 = 20 m/s. Massa benda tidak mempengaruhi kecepatan jatuh bebas.' },
+  { id:33, topic:'mekanika', diff:'mudah', q:'Prinsip tuas (pengungkit) dinyatakan bahwa sistem seimbang ketika ....', opts:['Beban × lengan kuasa = kuasa × lengan beban','Beban = kuasa','Lengan beban = lengan kuasa','Massa beban = massa kuasa'], ans:0, exp:'Hukum tuas: F_beban × L_beban = F_kuasa × L_kuasa. Dengan mengubah panjang lengan, kita bisa mengangkat beban berat dengan gaya yang lebih kecil.' },
+  { id:34, topic:'mekanika', diff:'sedang', q:'Tekanan hidrostatis pada kedalaman 5 m di dalam air adalah ... (ρ air = 1000 kg/m³, g = 10 m/s²)', opts:['500 Pa','5000 Pa','50000 Pa','500000 Pa'], ans:2, exp:'P = ρgh = 1000 × 10 × 5 = 50.000 Pa. Tekanan hidrostatis berbanding lurus dengan kedalaman dan massa jenis fluida.' },
+  { id:35, topic:'mekanika', diff:'sulit', q:'Prinsip Archimedes menyatakan bahwa benda yang dicelupkan dalam fluida akan mengalami gaya ke atas sebesar ....', opts:['Berat benda di udara','Berat volume fluida yang dipindahkan','Massa jenis benda × volume benda','Tekanan hidrostatik × luas permukaan'], ans:1, exp:'Hukum Archimedes: Fa = ρ_fluida × g × V_tercelup. Gaya apung = berat fluida yang dipindahkan oleh benda. Inilah mengapa kapal besi yang padat bisa mengapung.' },
+
+  // LISTRIK & MAGNET
+  { id:36, topic:'listrik', diff:'mudah', q:'Hukum Ohm menyatakan hubungan antara tegangan (V), arus (I), dan hambatan (R) yaitu ....', opts:['V = I / R','V = I × R','I = V × R','R = V × I'], ans:1, exp:'Hukum Ohm: V = I × R, atau I = V/R, atau R = V/I. Semakin besar hambatan, semakin kecil arus yang mengalir untuk tegangan yang sama.' },
+  { id:37, topic:'listrik', diff:'sedang', q:'Tiga resistor dengan hambatan 6Ω, 6Ω, dan 6Ω disusun secara paralel. Hambatan totalnya adalah ....', opts:['18 Ω','9 Ω','3 Ω','2 Ω'], ans:3, exp:'1/R_total = 1/6 + 1/6 + 1/6 = 3/6 = 1/2, sehingga R_total = 2 Ω. Susunan paralel menghasilkan hambatan total yang lebih kecil dari hambatan terkecil.' },
+  { id:38, topic:'listrik', diff:'mudah', q:'Arah garis-garis medan magnet di sekitar magnet batang adalah dari kutub ....', opts:['Selatan ke Utara di luar magnet','Utara ke Selatan di luar magnet','Tengah ke kedua kutub','Kedua kutub ke tengah'], ans:1, exp:'Garis medan magnet di luar magnet selalu keluar dari kutub Utara (N) dan masuk ke kutub Selatan (S). Di dalam magnet, arahnya dari S ke N.' },
+  { id:39, topic:'listrik', diff:'sedang', q:'Transformator step-up digunakan untuk ....', opts:['Menurunkan tegangan dan menaikkan arus','Menaikkan tegangan dan menurunkan arus','Menaikkan tegangan dan arus bersamaan','Mengubah arus AC menjadi DC'], ans:1, exp:'Transformator step-up menaikkan tegangan (V_s > V_p) dengan cara menaikkan jumlah lilitan sekunder. Berdasarkan konservasi energi, jika tegangan naik, arus turun (P = VI tetap).' },
+  { id:40, topic:'listrik', diff:'sulit', q:'Pada generator listrik, arus listrik diinduksi berdasarkan prinsip ....', opts:['Efek fotolistrik','Hukum Coulomb','Induksi elektromagnetik Faraday','Hukum Gauss'], ans:2, exp:'Generator menggunakan hukum induksi Faraday: ketika kumparan kawat berputar di dalam medan magnet, terjadi perubahan fluks magnetik yang menginduksi GGL (gaya gerak listrik) dan menghasilkan arus listrik.' },
+
+  // GELOMBANG & OPTIK
+  { id:41, topic:'gelombang', diff:'mudah', q:'Cepat rambat gelombang dinyatakan oleh rumus ....', opts:['v = f / λ','v = f × λ','v = λ / T','v = T × f'], ans:1, exp:'Cepat rambat gelombang v = f × λ, di mana f adalah frekuensi (Hz) dan λ adalah panjang gelombang (m). Bisa juga ditulis v = λ/T karena T = 1/f.' },
+  { id:42, topic:'gelombang', diff:'sedang', q:'Cahaya putih ketika melewati prisma akan terurai menjadi spektrum warna karena terjadi peristiwa ....', opts:['Refleksi (pemantulan)','Difraksi (pembengkokan)','Dispersi (penguraian berdasarkan panjang gelombang)','Polarisasi'], ans:2, exp:'Dispersi adalah terurainya cahaya putih menjadi warna-warna spektrum (merah, jingga, kuning, hijau, biru, ungu) karena setiap warna memiliki panjang gelombang berbeda dan dibiaskan dengan sudut yang berbeda oleh prisma.' },
+  { id:43, topic:'gelombang', diff:'mudah', q:'Resonansi adalah ....', opts:['Gelombang yang dipantulkan kembali','Fenomena ketika frekuensi sumber sama dengan frekuensi alami benda sehingga amplitudonya maksimal','Penyerapan energi gelombang oleh medium','Pembiasan gelombang di batas medium'], ans:1, exp:'Resonansi terjadi ketika frekuensi getaran paksa sama dengan frekuensi alami benda. Akibatnya amplitudo getaran menjadi sangat besar. Contoh: gitar yang senarnya bergetar saat ada sumber bunyi dengan frekuensi sama.' },
+  { id:44, topic:'gelombang', diff:'sedang', q:'Lensa cembung (konveks) digunakan untuk mengoreksi cacat mata ....', opts:['Miopi (rabun jauh)','Hipermetropi (rabun dekat)','Astigmatisme','Presbiopi'], ans:1, exp:'Hipermetropi (rabun dekat) terjadi karena bayangan jatuh di belakang retina. Lensa cembung (konvergen) membantu memfokuskan cahaya sehingga bayangan jatuh tepat di retina.' },
+  { id:45, topic:'gelombang', diff:'sulit', q:'Efek Doppler menyebabkan frekuensi bunyi yang terdengar lebih tinggi ketika ....', opts:['Sumber bunyi bergerak menjauhi pendengar','Pendengar bergerak menjauhi sumber','Sumber bunyi bergerak mendekati pendengar','Pendengar dan sumber sama-sama diam'], ans:2, exp:'Efek Doppler: ketika sumber mendekati pendengar, puncak-puncak gelombang bunyi "terkompres" sehingga panjang gelombang berkurang dan frekuensi yang terdengar meningkat. Sebaliknya, saat menjauh, frekuensi menurun.' },
+
+  // SUHU & KALOR
+  { id:46, topic:'suhu', diff:'mudah', q:'Suhu 37°C setara dengan berapa Kelvin?', opts:['237 K','300 K','310 K','373 K'], ans:2, exp:'Konversi Celsius ke Kelvin: K = °C + 273. Maka 37 + 273 = 310 K. Titik didih air = 373 K, titik beku = 273 K.' },
+  { id:47, topic:'suhu', diff:'sedang', q:'Perpindahan kalor melalui zat perantara tanpa disertai perpindahan partikel zat disebut ....', opts:['Konveksi','Konduksi','Radiasi','Adveksi'], ans:1, exp:'Konduksi adalah perpindahan kalor melalui tumbukan antar partikel zat tanpa ada perpindahan massanya. Contoh: pegangan sendok logam yang panas saat dicelupkan ke sup panas.' },
+  { id:48, topic:'suhu', diff:'mudah', q:'Bahan yang paling baik menghantarkan panas (konduktor terbaik) di antara pilihan berikut adalah ....', opts:['Kayu','Plastik','Tembaga','Karet'], ans:2, exp:'Logam seperti tembaga adalah konduktor panas terbaik karena elektron bebasnya dapat mentransfer energi kalor dengan cepat. Kayu, plastik, dan karet adalah isolator panas.' },
+  { id:49, topic:'suhu', diff:'sedang', q:'Ketika air mendidih pada suhu 100°C di tekanan normal, suhunya tidak naik meskipun terus dipanaskan. Ini terjadi karena ....', opts:['Air sudah menyerap semua kalor','Kalor digunakan untuk mengubah wujud (menguap) bukan menaikkan suhu','Kompor tidak cukup panas','Api tidak dapat memanaskan air lebih dari 100°C'], ans:1, exp:'Pada titik didih, semua kalor yang diserap digunakan sebagai kalor laten penguapan (mengubah air cair menjadi uap), bukan untuk menaikkan suhu. Ini disebut kalor laten.' },
+  { id:50, topic:'suhu', diff:'sulit', q:'Sebuah besi bermassa 500 g dipanaskan dari 20°C menjadi 120°C. Jika kalor jenis besi = 450 J/(kg·K), kalor yang diserap besi adalah ....', opts:['22.500 J','45.000 J','90.000 J','225.000 J'], ans:0, exp:'Q = m × c × ΔT = 0,5 kg × 450 J/(kg·K) × (120-20) K = 0,5 × 450 × 100 = 22.500 J.' },
+
+  // ENERGI
+  { id:51, topic:'energi', diff:'mudah', q:'Energi potensial gravitasi bergantung pada ....', opts:['Kecepatan benda','Massa dan ketinggian benda','Bentuk benda','Kecepatan dan massa benda'], ans:1, exp:'Ep = m × g × h. Energi potensial gravitasi bergantung pada massa (m), percepatan gravitasi (g = 10 m/s²), dan ketinggian (h) benda dari titik acuan.' },
+  { id:52, topic:'energi', diff:'sedang', q:'Hukum kekekalan energi menyatakan bahwa energi ....', opts:['Dapat diciptakan dari ketiadaan','Dapat dimusnahkan jika sudah terpakai','Tidak dapat diciptakan atau dimusnahkan, hanya dapat berubah bentuk','Selalu berkurang setiap saat'], ans:2, exp:'Hukum kekekalan energi: jumlah total energi dalam sistem tertutup selalu konstan. Energi tidak dapat diciptakan atau dimusnahkan, hanya dapat berubah dari satu bentuk ke bentuk lain.' },
+  { id:53, topic:'energi', diff:'mudah', q:'Sel surya (photovoltaic) mengubah energi ....', opts:['Kimia menjadi listrik','Listrik menjadi cahaya','Cahaya matahari menjadi listrik','Panas menjadi mekanik'], ans:2, exp:'Sel surya atau panel fotovoltaik menggunakan efek fotolistrik untuk mengubah energi foton cahaya matahari langsung menjadi energi listrik melalui bahan semikonduktor (silikon).' },
+  { id:54, topic:'energi', diff:'sedang', q:'Keuntungan utama penggunaan energi terbarukan dibandingkan bahan bakar fosil adalah ....', opts:['Lebih murah untuk semua jenis','Lebih stabil dan dapat diandalkan 24 jam','Tidak menghasilkan emisi karbon dalam proses produksi energi','Tidak memerlukan teknologi canggih'], ans:2, exp:'Energi terbarukan (surya, angin, air) tidak menghasilkan emisi CO₂ saat menghasilkan listrik, berbeda dengan bahan bakar fosil yang membakar karbon. Ini mengurangi efek rumah kaca.' },
+  { id:55, topic:'energi', diff:'sulit', q:'Efisiensi sebuah mesin diesel adalah 40%. Jika mesin menerima 500 kJ energi dari bahan bakar, energi yang berguna yang dihasilkan adalah ....', opts:['100 kJ','200 kJ','300 kJ','400 kJ'], ans:1, exp:'Energi berguna = efisiensi × energi input = 40% × 500 kJ = 200 kJ. Sisanya (300 kJ) terbuang sebagai panas ke lingkungan.' },
+
+  // BUMI & TATA SURYA
+  { id:56, topic:'bumi', diff:'mudah', q:'Lapisan atmosfer Bumi yang mengandung ozon dan melindungi Bumi dari sinar UV berbahaya adalah ....', opts:['Troposfer','Stratosfer','Mesosfer','Termosfer'], ans:1, exp:'Lapisan ozon (O₃) terletak di stratosfer, pada ketinggian 15-35 km. Ozon menyerap sebagian besar radiasi ultraviolet (UV) dari matahari yang berbahaya bagi makhluk hidup.' },
+  { id:57, topic:'bumi', diff:'sedang', q:'Revolusi Bumi mengelilingi Matahari menyebabkan terjadinya ....', opts:['Pergantian siang dan malam','Perbedaan waktu antara timur dan barat','Pergantian musim dan perbedaan lamanya siang di berbagai garis lintang','Terjadinya gerhana bulan'], ans:2, exp:'Revolusi Bumi (365,25 hari) dengan kemiringan sumbu 23,5° menyebabkan perbedaan sudut datang sinar matahari di berbagai garis lintang → pergantian musim. Rotasi Bumi yang menyebabkan siang-malam dan perbedaan waktu.' },
+  { id:58, topic:'bumi', diff:'mudah', q:'Urutan planet dalam tata surya dari yang terdekat ke Matahari adalah ....', opts:['Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, Neptunus','Merkurius, Bumi, Venus, Mars, Jupiter, Saturnus, Uranus, Neptunus','Venus, Merkurius, Bumi, Mars, Jupiter, Saturnus, Uranus, Neptunus','Merkurius, Venus, Mars, Bumi, Jupiter, Saturnus, Uranus, Neptunus'], ans:0, exp:'Urutan planet dari Matahari: Merkurius - Venus - Bumi - Mars (planet terrestrial), kemudian Jupiter - Saturnus - Uranus - Neptunus (planet gas/raksasa). Ingat: "Men Veri Baik Memberi Jajan Sekali Untuk Nadia".' },
+  { id:59, topic:'bumi', diff:'sedang', q:'Fenomena terjadinya pasang purnama (spring tide) terjadi ketika ....', opts:['Bulan berada pada posisi kuarter (90°)','Bulan, Bumi, dan Matahari berada dalam satu garis lurus','Bulan berada di titik terjauh dari Bumi','Terjadi gerhana parsial'], ans:1, exp:'Pasang purnama terjadi saat Bulan, Bumi, dan Matahari sejajar (saat bulan baru atau bulan purnama). Gravitasi Matahari dan Bulan saling memperkuat, menyebabkan pasang yang lebih tinggi dari biasanya.' },
+  { id:60, topic:'bumi', diff:'sulit', q:'Mengapa planet Merkurius mengalami perbedaan suhu yang sangat ekstrem antara siang dan malam (dari +430°C menjadi -180°C)?', opts:['Merkurius terlalu dekat dengan Matahari','Merkurius tidak memiliki atmosfer yang dapat menyimpan panas','Merkurius berputar sangat cepat','Merkurius memiliki inti besi yang besar'], ans:1, exp:'Atmosfer bertindak sebagai selimut yang menyimpan panas di malam hari. Merkurius hampir tidak memiliki atmosfer, sehingga panas dari Matahari langsung diserap saat siang dan langsung terlepas ke luar angkasa saat malam.' },
+
+  // ATOM
+  { id:61, topic:'atom', diff:'mudah', q:'Partikel penyusun atom yang bermuatan positif dan terdapat di inti atom adalah ....', opts:['Elektron','Proton','Neutron','Foton'], ans:1, exp:'Proton adalah partikel bermuatan positif (+1) yang terletak di inti atom. Neutron juga di inti tetapi tidak bermuatan. Elektron bermuatan negatif dan bergerak mengelilingi inti.' },
+  { id:62, topic:'atom', diff:'sedang', q:'Nomor atom suatu unsur menunjukkan jumlah ....', opts:['Neutron dalam inti','Proton dalam inti (atau elektron pada atom netral)','Proton ditambah neutron','Massa atom dalam gram'], ans:1, exp:'Nomor atom (Z) = jumlah proton dalam inti. Pada atom netral, jumlah elektron = jumlah proton = nomor atom. Nomor massa (A) = proton + neutron.' },
+  { id:63, topic:'atom', diff:'sedang', q:'Dua atom yang merupakan isotop memiliki ....', opts:['Jumlah proton dan neutron yang sama','Jumlah proton sama tetapi jumlah neutron berbeda','Jumlah neutron sama tetapi jumlah proton berbeda','Sifat kimia yang berbeda'], ans:1, exp:'Isotop adalah atom-atom dari unsur yang sama (proton sama) tetapi berbeda jumlah neutronnya (nomor massa berbeda). Contoh: ¹²C dan ¹³C dan ¹⁴C adalah isotop karbon.' },
+];
+
+let selectedTopics = [];
+let selectedMode = 'practice';
+let selectedCount = 10;
+let quizQuestions = [];
+let currentIdx = 0;
+let benar = 0, salah = 0;
+let answered = false;
+let timerInterval = null;
+let timerVal = 60;
+
+function init() {
+  const grid = document.getElementById('topicGrid');
+  TOPICS.forEach(t => {
+    const count = BANK.filter(q => q.topic === t.id).length;
+    const div = document.createElement('button');
+    div.className = 'topic-card';
+    div.dataset.id = t.id;
+    div.innerHTML = `<div class="topic-icon">${t.icon}</div><div class="topic-name">${t.name}</div><div class="topic-count">${count} soal</div>`;
+    div.onclick = () => toggleTopic(t.id, div);
+    grid.appendChild(div);
+  });
+}
+
+function toggleTopic(id, el) {
+  if (selectedTopics.includes(id)) {
+    selectedTopics = selectedTopics.filter(x => x !== id);
+    el.classList.remove('active');
+  } else {
+    selectedTopics.push(id);
+    el.classList.add('active');
+  }
+}
+
+function setMode(el, mode) {
+  selectedMode = mode;
+  document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function setCount(el, count) {
+  selectedCount = count;
+  document.querySelectorAll('[data-count]').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function startQuiz() {
+  let pool = selectedTopics.length > 0 ? BANK.filter(q => selectedTopics.includes(q.topic)) : [...BANK];
+  if (pool.length === 0) { alert('Pilih minimal satu topik!'); return; }
+  pool = shuffle(pool);
+  if (selectedCount !== 'all') pool = pool.slice(0, Math.min(selectedCount, pool.length));
+  quizQuestions = pool;
+  currentIdx = 0; benar = 0; salah = 0;
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('resultScreen').classList.remove('show');
+  renderQuestion();
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function renderQuestion() {
+  clearTimer();
+  answered = false;
+  document.getElementById('nextBtn').disabled = true;
+  const q = quizQuestions[currentIdx];
+  const total = quizQuestions.length;
+  document.getElementById('qCounter').textContent = `Soal ${currentIdx+1} dari ${total}`;
+  document.getElementById('statSisa').textContent = total - currentIdx - 1;
+  document.getElementById('progressFill').style.width = ((currentIdx/total)*100) + '%';
+  updateStats();
+
+  const topicObj = TOPICS.find(t => t.id === q.topic);
+  const diffClass = q.diff === 'mudah' ? 'diff-mudah' : q.diff === 'sedang' ? 'diff-sedang' : 'diff-sulit';
+  const diffLabel = q.diff === 'mudah' ? '⭐ Mudah' : q.diff === 'sedang' ? '⭐⭐ Sedang' : '⭐⭐⭐ Sulit';
+
+  const letters = ['A','B','C','D'];
+  const opts = q.opts.map((o, i) => `<button class="option-btn" id="opt${i}" onclick="selectAnswer(${i})">`+
+    `<span class="option-letter">${letters[i]}.</span><span>${o}</span></button>`).join('');
+
+  document.getElementById('qCard').innerHTML = `
+    <div class="q-meta">
+      <span class="q-topic-tag">${topicObj ? topicObj.icon+' '+topicObj.name : q.topic}</span>
+      <span class="q-diff-tag ${diffClass}">${diffLabel}</span>
+      <span class="q-num">#${q.id}</span>
+    </div>
+    <div class="q-text">${q.q}</div>
+    <div class="options">${opts}</div>
+    <div class="explanation" id="explanation"><strong>📚 Pembahasan:</strong> ${q.exp}</div>
+  `;
+
+  if (selectedMode === 'timed' || selectedMode === 'exam') {
+    timerVal = 60;
+    const el = document.getElementById('timerEl');
+    el.classList.remove('hidden','danger');
+    el.textContent = '⏱️ 60';
+    timerInterval = setInterval(() => {
+      timerVal--;
+      el.textContent = '⏱️ ' + timerVal;
+      if (timerVal <= 10) el.classList.add('danger');
+      if (timerVal <= 0) { clearInterval(timerInterval); if (!answered) autoSkip(); }
+    }, 1000);
+  } else {
+    document.getElementById('timerEl').classList.add('hidden');
+  }
+}
+
+function selectAnswer(i) {
+  if (answered) return;
+  answered = true;
+  clearTimer();
+  const q = quizQuestions[currentIdx];
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b => b.disabled = true);
+  btns[i].classList.add(i === q.ans ? 'correct' : 'wrong');
+  btns[q.ans].classList.add('correct');
+  if (i === q.ans) benar++; else salah++;
+  document.getElementById('explanation').classList.add('show');
+  document.getElementById('nextBtn').disabled = false;
+  updateStats();
+}
+
+function autoSkip() {
+  if (answered) return;
+  answered = true;
+  salah++;
+  const q = quizQuestions[currentIdx];
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b => b.disabled = true);
+  btns[q.ans].classList.add('correct');
+  document.getElementById('explanation').classList.add('show');
+  document.getElementById('nextBtn').disabled = false;
+  updateStats();
+}
+
+function skipQuestion() {
+  if (!answered) salah++;
+  nextQuestion();
+}
+
+function nextQuestion() {
+  clearTimer();
+  currentIdx++;
+  if (currentIdx >= quizQuestions.length) { endQuiz(); return; }
+  renderQuestion();
+}
+
+function clearTimer() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+}
+
+function updateStats() {
+  document.getElementById('statBenar').textContent = benar;
+  document.getElementById('statSalah').textContent = salah;
+  const answered2 = benar + salah;
+  const score = answered2 > 0 ? Math.round((benar / answered2) * 100) : 0;
+  document.getElementById('statScore').textContent = score;
+}
+
+function endQuiz() {
+  clearTimer();
+  document.getElementById('quizScreen').classList.add('hidden');
+  const rs = document.getElementById('resultScreen');
+  rs.classList.add('show');
+  const total = benar + salah;
+  const score = total > 0 ? Math.round((benar/total)*100) : 0;
+  document.getElementById('finalScore').textContent = score;
+  document.getElementById('rBenar').textContent = benar;
+  document.getElementById('rSalah').textContent = salah;
+  document.getElementById('rAccuracy').textContent = score + '%';
+  let msg, cls;
+  if (score >= 85) { msg = '🏆 Luar Biasa! Siap OSN Nasional!'; cls = 'grade-A'; }
+  else if (score >= 70) { msg = '👍 Bagus! Pertahankan dan tingkatkan!'; cls = 'grade-B'; }
+  else if (score >= 55) { msg = '📚 Cukup baik, perlu lebih banyak latihan.'; cls = 'grade-C'; }
+  else { msg = '💪 Jangan menyerah, terus berlatih!'; cls = 'grade-D'; }
+  const rm = document.getElementById('resultMsg');
+  rm.textContent = msg;
+  rm.className = 'result-msg ' + cls;
+}
+
+function restartSame() {
+  document.getElementById('resultScreen').classList.remove('show');
+  startQuiz();
+}
+
+function backToStart() {
+  document.getElementById('resultScreen').classList.remove('show');
+  document.getElementById('startScreen').classList.remove('hidden');
+}
+
+init();
+</script>
+</body>
+</html>
